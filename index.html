@@ -368,6 +368,6 @@ document.getElementById('feature').addEventListener('click', () => {
   if (!document.getElementById('feature').onclick) logEvent({event:'go_click', main:'moyamoya', sub:'feature', card:''});
 });
 </script>
-<script>if(location.hash==='#today'){window.addEventListener('load',function(){setTimeout(function(){document.getElementById('today').scrollIntoView({block:'center'});},350);});}</script>
+<script>if(location.hash==='#today'){var goToday=function(){var el=document.getElementById('today');if(el)el.scrollIntoView({block:'center'});};[100,600,1200,2000].forEach(function(ms){setTimeout(goToday,ms);});}</script>
 </body>
 </html>
