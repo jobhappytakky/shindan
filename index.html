@@ -77,7 +77,7 @@ h1{font-family:var(--serif);font-weight:700;font-size:34px;letter-spacing:.2em;t
 .feature .go{display:flex;align-items:center;justify-content:center;min-height:46px;width:100%;border-radius:10px;background:linear-gradient(135deg,#E6C36E,var(--gold));color:#2B2005;font-weight:700;font-size:14px;letter-spacing:.06em}
 
 /* 今日の1枚 */
-.today{display:flex;flex-direction:column;align-items:center;gap:14px;border:1px solid rgba(201,162,75,.4);border-radius:14px;padding:24px 18px;background:rgba(0,0,0,.2)}
+.today{scroll-margin-top:12vh;display:flex;flex-direction:column;align-items:center;gap:14px;border:1px solid rgba(201,162,75,.4);border-radius:14px;padding:24px 18px;background:rgba(0,0,0,.2)}
 .stage{perspective:1200px}
 .tarot{width:112px;aspect-ratio:333/600;position:relative;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.2,.7,.25,1);cursor:pointer;border:none;background:none;padding:0}
 .tarot.flipped{transform:rotateY(180deg);cursor:default}
@@ -166,7 +166,7 @@ footer{text-align:center;font-size:10.5px;letter-spacing:.2em;color:var(--mist);
     <span class="go">診断をはじめる（10問・2分）</span>
   </a>
 
-  <section class="today">
+  <section class="today" id="today">
     <p class="label">─ 今日の1枚 ─</p>
     <h2>今日のあなたに、1枚。</h2>
     <div class="stage">
@@ -368,5 +368,6 @@ document.getElementById('feature').addEventListener('click', () => {
   if (!document.getElementById('feature').onclick) logEvent({event:'go_click', main:'moyamoya', sub:'feature', card:''});
 });
 </script>
+<script>if(location.hash==='#today'){window.addEventListener('load',function(){setTimeout(function(){document.getElementById('today').scrollIntoView({block:'center'});},350);});}</script>
 </body>
 </html>
