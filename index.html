@@ -113,10 +113,11 @@ h1{font-family:var(--serif);font-weight:700;font-size:34px;letter-spacing:.2em;t
 .item .meta{font-size:11px;color:#8A6A1F;letter-spacing:.08em;text-align:right}
 
 /* 近日公開・鑑定 */
-.soon{border:1px dashed rgba(201,162,75,.55);border-radius:14px;padding:20px 18px;display:flex;gap:14px;align-items:center}
+.soon{text-decoration:none;color:var(--paper);-webkit-tap-highlight-color:transparent;border:1px solid rgba(201,162,75,.55);border-radius:14px;padding:20px 18px;display:flex;gap:14px;align-items:center}
 .soon .stack{display:flex;flex-shrink:0}
 .soon .stack img{width:40px;height:72px;object-fit:cover;border-radius:4px;border:1px solid var(--gold)}
 .soon .stack img+img{margin-left:-14px}
+.soon .more{color:var(--gold-soft);font-size:12px;margin-top:4px;letter-spacing:.06em}
 h3{font-family:var(--serif);font-size:18px;color:var(--gold-soft);line-height:1.6}
 .box p,.soon p{font-size:12.5px;line-height:1.9;color:rgba(247,243,233,.86)}
 .box{border:1px solid rgba(201,162,75,.5);border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;gap:12px;background:rgba(0,0,0,.2)}
@@ -190,15 +191,15 @@ footer{text-align:center;font-size:10.5px;letter-spacing:.2em;color:var(--mist);
   </section>
 
   <section>
-    <p class="label" style="margin-bottom:14px">─ 近日公開 ─</p>
-    <div class="soon">
+    <p class="label" style="margin-bottom:14px">─ カード図鑑 ─</p>
+    <a class="soon" href="zukan.html" data-sns="zukan">
       <div class="stack" aria-hidden="true">
         <img src="https://jobhappytakky.github.io/moyamoya-shindan/8strength.jpg" alt="">
         <img src="https://jobhappytakky.github.io/moyamoya-shindan/19sun.jpg" alt="">
         <img src="https://jobhappytakky.github.io/moyamoya-shindan/21world.jpg" alt="">
       </div>
-      <div><h3>カード図鑑</h3><p>22枚のカードが、仕事では何を語るのか。</p></div>
-    </div>
+      <div><h3>カード図鑑</h3><p>22枚のカードが、仕事では何を語るのか。</p><p class="more">図鑑をひらく →</p></div>
+    </a>
   </section>
 
   <section class="box">

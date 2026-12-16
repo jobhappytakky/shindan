@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#281A3A">
+<meta name="color-scheme" content="dark">
+<title>カード図鑑｜診断の館｜ジョブハピ滝川</title>
+<meta property="og:title" content="カード図鑑｜診断の館">
+<meta property="og:description" content="22枚のカードが、仕事では何を語るのか。今の職場・転職・職場の人間関係で出たときの意味をまとめました。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jobhappytakky.github.io/shindan/zukan.html">
+<meta property="og:image" content="https://jobhappytakky.github.io/shindan/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --serif:'Shippori Mincho B1', serif; --sans:'Zen Kaku Gothic New', sans-serif;
+  --gold:#C9A24B; --gold-soft:#E4CD8B; --gold-pale:#EBD9A6;
+  --paper:#F7F3E9; --ink:#2B2A33; --ink-soft:#5A5966; --mist:#A9A7BE; --bg:#281A3A;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{
+  font-family:var(--sans);color:var(--paper);
+  background:
+    radial-gradient(1px 1px at 18% 22%, rgba(228,205,139,.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 72% 12%, rgba(228,205,139,.4) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 85% 45%, rgba(228,205,139,.35) 50%, transparent 51%),
+    radial-gradient(1px 1px at 32% 68%, rgba(228,205,139,.3) 50%, transparent 51%),
+    radial-gradient(1px 1px at 60% 85%, rgba(228,205,139,.45) 50%, transparent 51%),
+    linear-gradient(var(--bg), var(--bg));
+  background-attachment:fixed;min-height:100vh;padding:28px 18px 80px;-webkit-font-smoothing:antialiased;
+}
+a{color:var(--gold-soft)}
+.wrap{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.back{font-size:12.5px;letter-spacing:.08em;text-decoration:none;color:var(--mist);display:inline-flex;align-items:center;min-height:44px}
+.hero{text-align:center;display:flex;flex-direction:column;gap:10px}
+.ornament{display:flex;align-items:center;gap:12px;color:var(--gold-soft);font-size:11px;letter-spacing:.3em}
+.ornament::before,.ornament::after{content:'';flex:1;height:1px}
+.ornament::before{background:linear-gradient(90deg,transparent,rgba(201,162,75,.7))}
+.ornament::after{background:linear-gradient(90deg,rgba(201,162,75,.7),transparent)}
+h1{font-family:var(--serif);font-weight:700;font-size:32px;letter-spacing:.18em;text-indent:.18em;line-height:1.4}
+.lead{font-size:13.5px;line-height:2;color:rgba(247,243,233,.86)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
+.cell{background:none;border:none;padding:0;cursor:pointer;color:var(--paper);display:flex;flex-direction:column;align-items:center;gap:6px;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.cell img{width:100%;aspect-ratio:333/600;object-fit:cover;border-radius:7px;border:1.5px solid var(--gold);box-shadow:0 8px 20px rgba(0,0,0,.4);transition:transform .15s ease}
+.cell:active img{transform:scale(.97)}
+.cell .no{font-family:var(--serif);font-size:11px;color:var(--gold-soft);letter-spacing:.14em}
+.cell .nm{font-family:var(--serif);font-size:14px;font-weight:700;line-height:1.3}
+.cell .kw{font-size:10.5px;color:var(--mist);letter-spacing:.06em;line-height:1.4}
+.cta{border:1px solid rgba(201,162,75,.5);border-radius:14px;padding:20px 18px;display:flex;flex-direction:column;gap:12px;background:rgba(0,0,0,.2);text-align:center}
+.cta p{font-size:13px;line-height:1.9;color:rgba(247,243,233,.86)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;background:linear-gradient(135deg,#E6C36E,var(--gold));color:#2B2005;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.06em}
+footer{text-align:center;font-size:10.5px;letter-spacing:.2em;color:var(--mist);opacity:.75}
+
+/* 詳細 */
+dialog{border:none;padding:0;background:transparent;max-width:min(440px,calc(100vw - 28px));width:100%;margin:auto;color:var(--paper)}
+dialog::backdrop{background:rgba(12,6,20,.78)}
+.sheet{background:#2E1F45;border:1px solid rgba(201,162,75,.55);border-radius:16px;padding:22px 20px 20px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 40px);overflow-y:auto;position:relative}
+.close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:none;background:none;color:var(--mist);font-size:22px;cursor:pointer}
+.top{display:flex;gap:16px;align-items:center}
+.top img{width:96px;aspect-ratio:333/600;object-fit:cover;border-radius:8px;border:2px solid var(--gold-soft);flex-shrink:0;box-shadow:0 0 26px rgba(228,205,139,.25)}
+.top .no{font-family:var(--serif);font-size:12px;color:var(--gold-soft);letter-spacing:.2em}
+.top .nm{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.08em;margin-top:2px}
+.top .kw{font-size:12px;color:var(--mist);letter-spacing:.14em;margin-top:6px}
+.mean{font-size:14px;line-height:1.9}
+.ctx{display:flex;flex-direction:column;gap:10px}
+.ctx div{background:rgba(0,0,0,.22);border-radius:10px;padding:12px 14px}
+.ctx b{display:block;font-size:11.5px;color:var(--gold-soft);letter-spacing:.14em;font-weight:500;margin-bottom:4px}
+.ctx p{font-size:13.5px;line-height:1.9}
+.note{font-size:11.5px;color:var(--mist);line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← 診断の館へ</a>
+
+  <section class="hero">
+    <div class="ornament">CARD GUIDE</div>
+    <h1>カード図鑑</h1>
+    <p class="lead">22枚のカードが、仕事では何を語るのか。<br>カードをタップすると、今の職場・転職・<br>職場の人間関係で出たときの意味が見られます。</p>
+  </section>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="cta">
+    <p>カードと一緒に、いまの気持ちに<br>名前をつけてみませんか。</p>
+    <a class="btn" href="./" data-go="kan">診断の館で、今日の1枚を引く</a>
+  </section>
+
+  <footer>✦ 診断の館｜ジョブハピ滝川 ✦</footer>
+</div>
+
+<dialog id="detail" aria-labelledby="dName">
+  <div class="sheet">
+    <button class="close" type="button" id="closeBtn" aria-label="閉じる">×</button>
+    <div class="top">
+      <img id="dImg" alt="">
+      <div><p class="no" id="dNo"></p><p class="nm" id="dName"></p><p class="kw" id="dKey"></p></div>
+    </div>
+    <p class="mean" id="dMean"></p>
+    <div class="ctx">
+      <div><b>今の職場で出たら</b><p id="d1"></p></div>
+      <div><b>転職・活動中に出たら</b><p id="d2"></p></div>
+      <div><b>職場の人間関係で出たら</b><p id="d3"></p></div>
+    </div>
+    <p class="note">正位置の意味です。カードはあなたを決めつけるものではなく、気持ちを整理するためのヒントとして使ってください。</p>
+  </div>
+</dialog>
+
+<script>
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbztnlKXX0E0GKwkTQ6fSj8T3h8aIx9zI_WwSjcdtBxvOPwqWVxZpn4w2KyUfimpxfQlvQ/exec';
+const IMG = 'https://jobhappytakky.github.io/moyamoya-shindan/';
+const ROMAN = ['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'];
+/* 正本：Craft「Threads「今日の1枚」返信の基本文と生成ルール」（短い1文目・①②③の言い切り1行目）／「診断の館｜今日の1枚の一言 22枚」（キーワード） */
+const CARDS = [
+ ['愚者','0fool.jpg','身軽さ','愚者は、身軽さのカードです。','正解を探すより、試してみることが答えになることもあります。','怖さがあるのは、本気で考えている証拠です。','人に合わせすぎなくても、関係は壊れません。'],
+ ['魔術師','1magician.jpg','はじまり','魔術師は、始める力のカードです。','新しいことは、手元にあるものから始められます。','当たり前にやってきたことほど、人から見れば強みだったりします。','伝え方は、あとからいくらでも磨けます。'],
+ ['女教皇','2highpreistess.jpg','見きわめ','女教皇は、静かに見きわめる知性のカードです。','黙っている時間は、何もしていない時間ではありません。','情報が多いほど、決断は難しくなるものです。','すぐに反応しなくても、関係は保てます。'],
+ ['女帝','3empress.jpg','育む','女帝は、育てる力のカードです。','人を育てられる人は、自分を育てることもできます。','誰かを支えてきた経験も、立派なキャリアです。','気をつかえるのは、あなたの大きな長所です。'],
+ ['皇帝','4emperor.jpg','責任','皇帝は、責任と安定のカードです。','背負えるのは、それだけ土台を築いてきたからです。','条件を大事にするのは、わがままではありません。','立場の違いは、人としての価値の違いではありません。'],
+ ['教皇','5hierophant.jpg','つながり','教皇は、人とのつながりのカードです。','人に聞くことは、負けではありません。','一人で考えるより、人に話したほうが早く整うこともあります。','話せる相手は、職場の外にいてもいいんです。'],
+ ['恋人','6lovers.jpg','納得','恋人は、納得できる選択のカードです。','選ぶ基準は、周りの正解より自分の納得です。','正解より、納得できるかどうかが大事です。','分かり合えない部分があっても、関係は続けられます。'],
+ ['戦車','7chariot.jpg','前進','戦車は、前に進む力のカードです。','完璧な準備は、待たなくても大丈夫です。','止まって見える時期も、前には進んでいます。','同じ方向を向けば、違う人とも進めます。'],
+ ['力','8strength.jpg','優しい強さ','力は、静かな粘り強さのカードです。','我慢と強さは、似ているようで少し違います。','続けている人は、それだけで前に進んでいます。','苦手な人がいるのは、あなたのせいではありません。'],
+ ['隠者','9hermit.jpg','内省','隠者は、自分の内側を見つめるカードです。','一人で考える時間は、逃げではありません。','答えは、求人の中より自分の中にあることが多いです。','一人でいる時間も、あなたを守る大切な時間です。'],
+ ['運命の輪','10fortune.jpg','転機','運命の輪は、流れが変わるタイミングのカードです。','流れは止められなくても、乗り方は選べます。','タイミングは、準備してきた人のところに来ます。','人との関係は、思っているより動いていくものです。'],
+ ['正義','11justice.jpg','公平','正義は、公平に見きわめるカードです。','評価は人が決めても、自分の価値は自分で決められます。','冷静に比べることは、気持ちを無視することではありません。','モヤモヤするのは、あなたが公平さを大事にしているからです。'],
+ ['吊るされた男','12hangedman.jpg','見方を変える','吊るされた男は、見方を変える時間のカードです。','動けない時間は、見方を変えるチャンスでもあります。','待っている時間も、ちゃんと活動のうちです。','変えられないことに、力を使いすぎなくていいんです。'],
+ ['死神','13death.jpg','区切り','死神は、区切りと新しい始まりのカードです。','手放すことは、失うことではありません。','終わり方を考えることは、始め方を考えることでもあります。','関係を見直すことは、冷たいことではありません。'],
+ ['節制','14temperance.jpg','バランス','節制は、ちょうどいいバランスのカードです。','100か0かで、決めなくてもいいんです。','転職は、短距離走より長距離走です。','ちょうどいい距離は、人によって違って当たり前です。'],
+ ['悪魔','15devil.jpg','とらわれに気づく','悪魔は、とらわれに気づくカードです。','縛られていると思っていた鎖は、案外ゆるいこともあります。','「どうせ」の先に、まだ試していない道があります。','全員に好かれなくても、職場はちゃんと回ります。'],
+ ['塔','16tower.jpg','立て直し','塔は、前提が崩れて、見直しが始まるカードです。','崩れたあとは、立て直すまでの時間があっていいんです。','うまくいかなかった経験も、次の判断材料になります。','揺れたのは、それだけ大切に思っていたからです。'],
+ ['星','17star.jpg','希望','星は、希望のカードです。','希望は、大きくなくても大丈夫です。','希望を持つことは、甘さではありません。','小さなやりとりの積み重ねが、関係を変えていきます。'],
+ ['月','18moon.jpg','見えない不安','月は、見えない不安がふくらむカードです。','見えないものほど、大きく見えるものです。','不安の正体は、分からないことの中にあります。','人の心は、思っているほど悪い方向に動いていないことも多いです。'],
+ ['太陽','19sun.jpg','自分らしさ','太陽は、明るさと自分らしさのカードです。','自分らしさは、隠さなくていいものです。','上手に話すより、自分の言葉で話すほうが伝わります。','飾らない人のまわりには、自然と人が集まります。'],
+ ['審判','20judgement.jpg','再出発','審判は、再出発のカードです。','やってきたことは、消えません。','過去の経験は、次の扉を開く鍵になります。','関係は、いつからでも結び直せます。'],
+ ['世界','21world.jpg','達成','世界は、満ち足りた区切りのカードです。','区切りは、ゴールでありスタートでもあります。','ここまで来られたこと自体が、ひとつの成果です。','人と向き合ってきた時間は、あなたの財産です。']
+];
+
+const grid = document.getElementById('grid');
+const dlg = document.getElementById('detail');
+CARDS.forEach((c, i) => {
+  const b = document.createElement('button');
+  b.className = 'cell'; b.type = 'button';
+  b.setAttribute('aria-label', ROMAN[i] + ' ' + c[0] + 'の意味をみる');
+  const im = document.createElement('img'); im.src = IMG + c[1]; im.alt = ''; im.loading = 'lazy';
+  const no = document.createElement('span'); no.className = 'no'; no.textContent = ROMAN[i];
+  const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = c[0];
+  const kw = document.createElement('span'); kw.className = 'kw'; kw.textContent = c[2];
+  b.append(im, no, nm, kw);
+  b.addEventListener('click', () => open(i));
+  grid.appendChild(b);
+});
+function open(i){
+  const c = CARDS[i];
+  document.getElementById('dImg').src = IMG + c[1];
+  document.getElementById('dImg').alt = c[0] + 'のカード';
+  document.getElementById('dNo').textContent = ROMAN[i];
+  document.getElementById('dName').textContent = c[0];
+  document.getElementById('dKey').textContent = 'キーワード：' + c[2];
+  document.getElementById('dMean').textContent = c[3];
+  document.getElementById('d1').textContent = c[4];
+  document.getElementById('d2').textContent = c[5];
+  document.getElementById('d3').textContent = c[6];
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+  logEvent({event:'zukan_open', main:String(i), sub:'', card:c[0]});
+}
+function close(){ if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+document.getElementById('closeBtn').addEventListener('click', close);
+dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+
+function logEvent(payload){
+  if (!GAS_URL) return;
+  try { fetch(GAS_URL, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain'}, body: JSON.stringify(payload)}).catch(() => {}); } catch(e){}
+}
+logEvent({event:'visit', main:'zukan', sub:'', card:''});
+</script>
+</body>
+</html>
