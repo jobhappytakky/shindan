@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="dark">
 <title>診断の館｜ジョブハピ滝川</title>
 <meta property="og:title" content="診断の館｜ジョブハピ滝川">
-<meta property="og:description" content="仕事の迷いに、名前をつける場所。10問・2分・登録なしの無料診断と、毎日引ける今日の1枚。">
+<meta property="og:description" content="仕事の迷いに、名前をつける場所。登録なしの無料診断（10問・2分／生年月日だけ）と、毎日引ける今日の1枚。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jobhappytakky.github.io/shindan/">
 <meta property="og:image" content="https://jobhappytakky.github.io/shindan/og-cover.png">
@@ -152,7 +152,7 @@ footer{text-align:center;font-size:10.5px;letter-spacing:.2em;color:var(--mist);
       <img class="r" src="https://jobhappytakky.github.io/moyamoya-shindan/19sun.jpg" alt="">
       <img class="c" src="https://jobhappytakky.github.io/moyamoya-shindan/21world.jpg" alt="">
     </div>
-    <p class="lead">タロットカードと一緒に、<br>いまの気持ちを言葉にする無料の診断です。<br>どれも10問・2分。登録なしで、結果まで見られます。</p>
+    <p class="lead">タロットカードと一緒に、<br>いまの気持ちを言葉にする無料の診断です。<br>10問・2分の診断と、生年月日だけで読める診断があります。<br>登録なしで、結果まで見られます。</p>
     <div class="chips">
       <span class="chip solid">無料</span><span class="chip">登録なし</span><span class="chip">国家資格キャリコン監修</span>
     </div>
@@ -287,6 +287,7 @@ tarot.addEventListener('click', () => {
 /* ── 診断の棚（スプシ「診断一覧」から取得・取得できなければ内蔵の一覧） ── */
 const FLEET = [
   {name:'仕事のモヤモヤ正体診断', copy:'「なんとなくしんどい」の正体に名前をつけます', url:'https://jobhappytakky.github.io/moyamoya-shindan/', color:'#171A33', badge:'迷ったらまずこれ'},
+  {name:'働き方の星診断', copy:'生年月日だけで、あなたの働き方の型がわかります', url:'https://jobhappytakky.github.io/shindan/hoshi/', color:'#351B5C', badge:''},
   {name:'「辞めたいかも」の現在地診断', copy:'「辞める？残る？」を、まだ決めなくていい。', url:'https://jobhappytakky.github.io/yametaikamo-shindan/', color:'#1E2A6E', badge:''},
   {name:'「いつかやりたい」のくすぶり正体診断', copy:'くすぶっているのは、火が消えていない証拠です。', url:'https://jobhappytakky.github.io/kusuburi-shindan/', color:'#54420F', badge:''},
   {name:'「職場の人に疲れた」のすり減り診断', copy:'その疲れは、人と真剣に向き合ってきた証拠です。', url:'https://jobhappytakky.github.io/suriheri-shindan/', color:'#0E332E', badge:''},
@@ -296,13 +297,18 @@ const FLEET = [
 ];
 // 診断ごとの分類と表紙のカード（スプシに列がないため、ここで持つ）
 const META = {
-  moyamoya:{g:0, img:'17star.jpg'}, yametaikamo:{g:0, img:'9hermit.jpg'}, kusuburi:{g:0, img:'19sun.jpg'},
+  moyamoya:{g:0, img:'17star.jpg'}, hoshi:{g:0, img:'17star.jpg', meta:'生年月日だけ・1分'},
+  yametaikamo:{g:0, img:'9hermit.jpg'}, kusuburi:{g:0, img:'19sun.jpg'},
   suriheri:{g:1, img:'8strength.jpg'}, koigokoro:{g:1, img:'6lovers.jpg'},
   shinpai:{g:2, img:'21world.jpg'}, shukatsu:{g:2, img:'0fool.jpg'}
 };
 const GROUPS = ['今の仕事・これからのこと','職場の人のこと','家族・就活のこと','ほかの診断'];
 
-function slugOf(url){ const m = String(url).match(/github\.io\/([^\/]+)/); return m ? m[1].replace('-shindan','') : 'other'; }
+function slugOf(url){
+  const u = String(url);
+  if (u.includes('/shindan/hoshi')) return 'hoshi';
+  const m = u.match(/github\.io\/([^\/]+)/); return m ? m[1].replace('-shindan','') : 'other';
+}
 function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
 
 function renderShelf(list){
@@ -333,7 +339,7 @@ function renderShelf(list){
       const b = el('div','body');
       b.appendChild(el('span','name',item.name));
       b.appendChild(el('span','copy',item.copy));
-      b.appendChild(el('span','meta','10問・2分 →'));
+      b.appendChild(el('span','meta',(meta.meta || '10問・2分') + ' →'));
       a.appendChild(sp); a.appendChild(b);
       a.addEventListener('click', () => logEvent({event:'go_click', main:slug, sub:'', card:''}));
       box.appendChild(a);
