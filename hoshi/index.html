@@ -12,7 +12,7 @@
 <meta property="og:description" content="生年月日だけで、あなたの働き方の型がわかります。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jobhappytakky.github.io/shindan/hoshi/">
-<meta property="og:image" content="https://jobhappytakky.github.io/moyamoya-shindan/og-cover.png">
+<meta property="og:image" content="https://jobhappytakky.github.io/shindan/hoshi/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="https://jobhappytakky.github.io/shindan/icon.png">
 <link rel="apple-touch-icon" href="https://jobhappytakky.github.io/shindan/yakata-icon.png">
@@ -109,7 +109,10 @@ h1{font-family:var(--serif);font-weight:700;font-size:31px;letter-spacing:.14em;
 .profile .role{font-size:11px;color:var(--mist);margin-top:2px}
 .sns{display:flex;gap:10px}
 .sns a{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid rgba(201,162,75,.5);border-radius:8px;text-decoration:none;font-size:12.5px;letter-spacing:.08em}
-.again{margin-top:22px}
+.again{margin-top:10px}
+.share-row{display:flex;gap:10px;margin-top:14px}
+.share-row .btn{flex:1}
+#tellBtn{margin-top:10px}
 .kanlink{display:block;text-align:center;margin-top:20px;font-size:12.5px;text-decoration:underline;text-underline-offset:4px}
 footer{text-align:center;font-size:10.5px;letter-spacing:.2em;color:var(--mist);opacity:.8;margin-top:44px;line-height:2}
 @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -180,6 +183,11 @@ footer{text-align:center;font-size:10.5px;letter-spacing:.2em;color:var(--mist);
       </div>
     </div>
 
+    <div class="share-row">
+      <a class="btn btn-ghost" id="shareBtn" target="_blank" rel="noopener">Xでシェア</a>
+      <a class="btn btn-ghost" id="shareThreadsBtn" target="_blank" rel="noopener">Threadsでシェア</a>
+    </div>
+    <button class="btn btn-ghost" id="tellBtn" type="button">この診断を教える</button>
     <button class="btn btn-ghost again" id="againBtn" type="button">別の誕生日で見る</button>
     <a class="kanlink" href="https://jobhappytakky.github.io/shindan/" data-log="cross">ほかの診断をみる｜診断の館</a>
   </section>
@@ -572,7 +580,7 @@ const TEXTS = {
  "cta": {
   "title": "ここまでは、生年月日だけで\n読める「働き方」です",
   "body": "あなたの天職そのものと、まだ使っていない力は、出生図全体を読んで初めて見えてきます。星とあなたのこれまでの仕事を、国家資格キャリアコンサルタントの視点で重ねて読み、鑑定書にまとめます。",
-  "button": "天職を鑑定してもらう（ココナラ）",
+  "button": "今すぐ天職を確かめる（ココナラ）",
   "url": "https://coconala.com/services/4219568"
  }
 }
@@ -735,6 +743,35 @@ document.querySelectorAll('[data-log]').forEach(a => {
   });
 });
 
+
+/* シェア（ほかの診断と同じ形。型名だけを出し、星座・生年月日は入れない） */
+const SITE_BASE = 'https://jobhappytakky.github.io/shindan/hoshi/';
+const TELL_TEXT = '生年月日だけで、働き方の型がわかる診断です。1分。\n';
+const TYPE_SLUGS = {
+  '火・地・水':'hi-chi-mizu','火・風・水':'hi-kaze-mizu','地・風・水':'chi-kaze-mizu','火・地・風':'hi-chi-kaze',
+  '火・地':'hi-chi','火・水':'hi-mizu','地・風':'chi-kaze','風・水':'kaze-mizu','火・地・風・水':'hi-chi-kaze-mizu',
+  '地・水':'chi-mizu','火・風':'hi-kaze','火':'hi','地':'chi','風':'kaze','水':'mizu'
+};
+function tellDiagnosis(){
+  const payload = TELL_TEXT + SITE_BASE;
+  const done = () => {
+    const b = document.getElementById('tellBtn');
+    b.textContent = 'コピーしました。あとは貼るだけ';
+    setTimeout(() => { b.textContent = 'この診断を教える'; }, 2500);
+  };
+  if (!suppressLog) logEvent({event:'hoshi_tell_click', main:currentTypeName, sub:'', card:''});
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(payload).then(done).catch(() => fallbackCopy(payload, done));
+  } else { fallbackCopy(payload, done); }
+}
+function fallbackCopy(t, done){
+  const ta = document.createElement('textarea');
+  ta.value = t; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch(e){}
+  document.body.removeChild(ta);
+}
+document.getElementById('tellBtn').addEventListener('click', tellDiagnosis);
+
 /* ── 結果 ── */
 function ageOf(y,m,d){
   const now = new Date();
@@ -790,6 +827,18 @@ function renderResult(y,m,d){
   btn.textContent = TEXTS.cta.button;
   btn.href = TEXTS.cta.url;
   btn.onclick = () => logEvent({event:'hoshi_cta_click', main:type.name, sub:'', card:''});
+
+
+  /* シェア */
+  const shareText = '働き方の星診断で「' + type.name + '」でした。\n#働き方の星診断\n';
+  const slug = TYPE_SLUGS[typeKey];
+  const shareUrl = slug ? (SITE_BASE + 'share-' + slug + '.html') : SITE_BASE;
+  const shareBtn = document.getElementById('shareBtn');
+  shareBtn.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent(shareUrl);
+  shareBtn.onclick = () => { if (!suppressLog) logEvent({event:'hoshi_share_click', main:'x', sub:type.name, card:''}); };
+  const shareThreadsBtn = document.getElementById('shareThreadsBtn');
+  shareThreadsBtn.href = 'https://www.threads.net/intent/post?text=' + encodeURIComponent(shareText + shareUrl);
+  shareThreadsBtn.onclick = () => { if (!suppressLog) logEvent({event:'hoshi_share_click', main:'threads', sub:type.name, card:''}); };
 
   document.getElementById('inputScreen').style.display = 'none';
   document.getElementById('result').classList.add('show');
