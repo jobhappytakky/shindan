@@ -84,6 +84,8 @@ h1{font-family:var(--serif);font-weight:700;font-size:31px;letter-spacing:.14em;
 #wheel svg{width:100%;height:auto;display:block}
 .legend{font-size:12px;color:rgba(247,243,233,.9);letter-spacing:.04em;text-align:center;line-height:1.9}
 .legend b{color:var(--gold-soft);font-weight:700}
+.elemlabels{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0}
+.elemlabels span{font-size:12px;color:#F7F3E9;background:rgba(255,255,255,.04);border:1px solid;border-radius:99px;padding:4px 12px;line-height:1.5}
 .typebox{margin-top:16px;background:#2A1548;border:1.5px solid var(--gold);border-radius:14px;padding:22px 20px;text-align:center;box-shadow:0 0 34px rgba(228,205,139,.16)}
 .typebox .label{margin-bottom:8px}
 .typename{font-family:var(--serif);font-weight:700;font-size:21.5px;line-height:1.6;color:var(--gold-soft);text-wrap:balance}
@@ -154,6 +156,7 @@ footer{text-align:center;font-size:10.5px;letter-spacing:.2em;color:var(--mist);
     <div class="wheelbox">
       <div id="wheel"></div>
       <p class="legend" id="legend"></p>
+      <p class="elemlabels" id="elemLabels"></p>
     </div>
 
     <div class="typebox">
@@ -791,6 +794,10 @@ function renderResult(y,m,d){
   document.getElementById('wheel').innerHTML = drawChart({sun:stars.sun.sign, mercury:stars.mercury.sign, venus:stars.venus.sign, mars:stars.mars.sign});
   document.getElementById('legend').innerHTML = ['sun','mercury','venus','mars']
     .map(k => `<b>${PLANET_JA[k]}</b> ${SIGNS[stars[k].sign]}`).join('　');
+  const elemCounts = [0,0,0,0];
+  ['sun','mercury','venus','mars'].forEach(k => { elemCounts[stars[k].sign % 4]++; });
+  document.getElementById('elemLabels').innerHTML = ['火','地','風','水']
+    .map((name, e) => `<span style="border-color:${['#D25C6F','#4FA383','#5E8FD6','#9C6BD6'][e]}${elemCounts[e] === 0 ? ';opacity:.5' : ''}">${name} ${elemCounts[e]}</span>`).join('');
   document.getElementById('typeName').textContent = type.name;
   document.getElementById('typeBody').textContent = type.body;
 
