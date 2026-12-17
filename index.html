@@ -465,7 +465,7 @@ document.getElementById('hoshiFeature').addEventListener('click', () => {
   if (typeof module !== 'undefined') module.exports = { drawChart };
 })(typeof window !== 'undefined' ? window : globalThis);
 
-document.getElementById('hoshiChart').innerHTML = drawChart({sun:0, mercury:2, venus:6, mars:8});
+document.getElementById('hoshiChart').innerHTML = drawChart({sun:0, mercury:11, venus:1, mars:6});
 document.querySelector('#hoshiChart svg').setAttribute('width','150');
 document.querySelector('#hoshiChart svg').setAttribute('height','150');
 </script>
