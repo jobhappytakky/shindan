@@ -690,7 +690,10 @@ if (typeof module !== 'undefined') module.exports = { SIGNS, readStars, signOfDa
 
 /* ログ：診断の館のGASに相乗りする（eventで区別。送るのは満年齢・型名・境目の日だったかだけ） */
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbztnlKXX0E0GKwkTQ6fSj8T3h8aIx9zI_WwSjcdtBxvOPwqWVxZpn4w2KyUfimpxfQlvQ/exec';
+function jobhappySid(){try{var d=new Date();var key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();var v=localStorage.getItem('jobhappy_sid');if(v&&v.split('|')[0]===key)return v.split('|')[1];var s=Math.random().toString(36).slice(2,10);localStorage.setItem('jobhappy_sid',key+'|'+s);return s;}catch(e){return '';}}
+function jobhappyFirst(){try{if(localStorage.getItem('jobhappy_visited'))return '2回目以降';localStorage.setItem('jobhappy_visited','1');return '初めて';}catch(e){return '';}}
 function logEvent(payload){
+  try{payload.sub=(payload.sub?payload.sub+'|':'')+jobhappySid();}catch(e){}
   try{ if(new URLSearchParams(location.search).has('notrack')) localStorage.setItem('jobhappy_notrack','1'); if(localStorage.getItem('jobhappy_notrack')) return; }catch(e){}
   if (!GAS_URL) return;
   try { fetch(GAS_URL, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain'}, body: JSON.stringify(payload)}).catch(() => {}); } catch(e){}
@@ -699,6 +702,7 @@ function logEvent(payload){
 const PLANET_JA = {sun:'太陽', mercury:'水星', venus:'金星', mars:'火星'};
 let suppressLog = false;   // 「別の誕生日で見る」から出した結果は記録しない
 let currentTypeName = '';
+logEvent({event:'visit', main:'hoshi', sub:jobhappyFirst(), card:''});
 
 /* ── 入力 ── */
 function fillSelect(id, from, to, placeholder){
@@ -744,7 +748,7 @@ document.querySelectorAll('[data-log]').forEach(a => {
   a.addEventListener('click', () => {
     const k = a.dataset.log;
     if (k === 'cross') logEvent({event:'hoshi_cross_click', main:'', sub:'', card:''});
-    else logEvent({event:'hoshi_sns_click', main:k, sub:currentTypeName, card:''});
+    else logEvent({event:'out_click', main:k+'|hoshi|'+currentTypeName, sub:'', card:''});
   });
 });
 
@@ -764,7 +768,7 @@ function tellDiagnosis(){
     b.textContent = 'コピーしました。あとは貼るだけ';
     setTimeout(() => { b.textContent = 'この診断を教える'; }, 2500);
   };
-  if (!suppressLog) logEvent({event:'hoshi_tell_click', main:currentTypeName, sub:'', card:''});
+  if (!suppressLog) logEvent({event:'out_click', main:'tell|hoshi|'+currentTypeName, sub:'', card:''});
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(payload).then(done).catch(() => fallbackCopy(payload, done));
   } else { fallbackCopy(payload, done); }
@@ -835,7 +839,7 @@ function renderResult(y,m,d){
   const btn = document.getElementById('ctaBtn');
   btn.textContent = TEXTS.cta.button;
   btn.href = TEXTS.cta.url;
-  btn.onclick = () => logEvent({event:'hoshi_cta_click', main:type.name, sub:'', card:''});
+  btn.onclick = () => logEvent({event:'out_click', main:'coconala|hoshi|'+type.name, sub:'4219568', card:''});
 
 
   /* シェア */
@@ -844,10 +848,10 @@ function renderResult(y,m,d){
   const shareUrl = slug ? (SITE_BASE + 'share-' + slug + '.html') : SITE_BASE;
   const shareBtn = document.getElementById('shareBtn');
   shareBtn.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent(shareUrl);
-  shareBtn.onclick = () => { if (!suppressLog) logEvent({event:'hoshi_share_click', main:'x', sub:type.name, card:''}); };
+  shareBtn.onclick = () => { if (!suppressLog) logEvent({event:'out_click', main:'share_x|hoshi|'+type.name, sub:'', card:''}); };
   const shareThreadsBtn = document.getElementById('shareThreadsBtn');
   shareThreadsBtn.href = 'https://www.threads.net/intent/post?text=' + encodeURIComponent(shareText + shareUrl);
-  shareThreadsBtn.onclick = () => { if (!suppressLog) logEvent({event:'hoshi_share_click', main:'threads', sub:type.name, card:''}); };
+  shareThreadsBtn.onclick = () => { if (!suppressLog) logEvent({event:'out_click', main:'share_threads|hoshi|'+type.name, sub:'', card:''}); };
 
   document.getElementById('inputScreen').style.display = 'none';
   document.getElementById('result').classList.add('show');
@@ -855,7 +859,7 @@ function renderResult(y,m,d){
 
   if (!suppressLog){
     const boundary = ['sun','mercury','venus','mars'].some(k => stars[k].alt !== null && stars[k].alt !== undefined);
-    logEvent({event:'hoshi_complete', main:type.name, sub:String(ageOf(y,m,d)), card:boundary ? '境目あり' : '境目なし'});
+    logEvent({event:'complete', main:'hoshi|'+type.name, sub:String(ageOf(y,m,d)), card:boundary ? '境目あり' : '境目なし'});
   }
 }
 </script>

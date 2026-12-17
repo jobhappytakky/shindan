@@ -377,14 +377,17 @@ if (GAS_URL){
 if (LINE_URL){ const l = document.getElementById('lineLink'); l.href = LINE_URL; l.hidden = false; }
 
 /* ── ログ ── */
+function jobhappySid(){try{var d=new Date();var key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();var v=localStorage.getItem('jobhappy_sid');if(v&&v.split('|')[0]===key)return v.split('|')[1];var s=Math.random().toString(36).slice(2,10);localStorage.setItem('jobhappy_sid',key+'|'+s);return s;}catch(e){return '';}}
+function jobhappyFirst(){try{if(localStorage.getItem('jobhappy_visited'))return '2回目以降';localStorage.setItem('jobhappy_visited','1');return '初めて';}catch(e){return '';}}
 function logEvent(payload){
+  try{payload.sub=(payload.sub?payload.sub+'|':'')+jobhappySid();}catch(e){}
   try{ if(new URLSearchParams(location.search).has('notrack')) localStorage.setItem('jobhappy_notrack','1'); if(localStorage.getItem('jobhappy_notrack')) return; }catch(e){}
   if (!GAS_URL) return;
   try { fetch(GAS_URL, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain'}, body: JSON.stringify(payload)}).catch(() => {}); } catch(e){}
 }
-logEvent({event:'visit', main:'', sub:'', card:''});
+logEvent({event:'visit', main:(new URLSearchParams(location.search).get('from')||''), sub:jobhappyFirst(), card:''});
 document.querySelectorAll('[data-sns]').forEach(a => {
-  a.addEventListener('click', () => logEvent({event:'sns_click', main:a.dataset.sns, sub:'', card:''}));
+  a.addEventListener('click', () => { var k=a.dataset.sns; if(k==='zukan') logEvent({event:'sns_click', main:k, sub:'', card:''}); else logEvent({event:'out_click', main:k+'|hall', sub:(k==='coconala'?'users/2610426':''), card:''}); });
 });
 document.getElementById('feature').addEventListener('click', () => {
   logEvent({event:'go_click', main:'moyamoya', sub:'feature', card:''});
