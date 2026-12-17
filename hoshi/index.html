@@ -664,7 +664,8 @@ document.querySelectorAll('[data-log]').forEach(a => {
 /* ── 円の図 ── */
 function polar(cx, cy, r, deg){ const rad = (deg-90) * Math.PI/180; return [cx + r*Math.cos(rad), cy + r*Math.sin(rad)]; }
 function drawWheel(stars){
-  // 配色2：金と紫（設計書14番）。星の入った扇だけ金に光らせ、ほかはほぼ透明。
+  // 配色3：宝石色（設計書14番）。星の入った扇だけエレメントの宝石色を濃く、ほかは同じ色を薄く。
+  const JEWEL = ['#D25C6F','#4FA383','#5E8FD6','#9C6BD6']; // 火・地・風・水
   const svg = document.getElementById('wheel');
   const NS = 'http://www.w3.org/2000/svg';
   svg.textContent = '';
@@ -681,11 +682,11 @@ function drawWheel(stars){
     const [x0,y0]=polar(cx,cy,rOut,a0), [x1,y1]=polar(cx,cy,rOut,a1);
     const [x2,y2]=polar(cx,cy,rIn,a1), [x3,y3]=polar(cx,cy,rIn,a0);
     el('path', {d:`M${x0} ${y0} A${rOut} ${rOut} 0 0 1 ${x1} ${y1} L${x2} ${y2} A${rIn} ${rIn} 0 0 0 ${x3} ${y3} Z`,
-      fill: on ? '#E4CD8B' : '#F7F3E9', 'fill-opacity': on ? '0.30' : '0.04',
-      stroke:'#E4CD8B', 'stroke-opacity': on ? '0.55' : '0.25', 'stroke-width':'1'});
+      fill: JEWEL[i%4], 'fill-opacity': on ? '0.62' : '0.10',
+      stroke:'#E4CD8B', 'stroke-opacity': on ? '0.5' : '0.2', 'stroke-width':'1'});
     const [tx,ty]=polar(cx,cy,109,a0+15);
     el('text', {x:tx, y:ty, 'text-anchor':'middle', 'dominant-baseline':'middle',
-      'font-size':'12', fill: on ? '#FFF3CC' : '#C9C3D9',
+      'font-size':'12', fill: on ? '#FFFFFF' : '#C9C3D9',
       'font-family':"'Zen Kaku Gothic New',sans-serif", 'font-weight': on ? '700' : '500'},
       SIGNS[i].replace('座',''));
   }
