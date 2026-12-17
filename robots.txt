@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jobhappytakky.github.io/shindan/sitemap.xml
