@@ -691,7 +691,7 @@ if (typeof module !== 'undefined') module.exports = { SIGNS, readStars, signOfDa
 /* ログ：診断の館のGASに相乗りする（eventで区別。送るのは満年齢・型名・境目の日だったかだけ） */
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbztnlKXX0E0GKwkTQ6fSj8T3h8aIx9zI_WwSjcdtBxvOPwqWVxZpn4w2KyUfimpxfQlvQ/exec';
 function jobhappySid(){try{var d=new Date();var key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();var v=localStorage.getItem('jobhappy_sid');if(v&&v.split('|')[0]===key)return v.split('|')[1];var s=Math.random().toString(36).slice(2,10);localStorage.setItem('jobhappy_sid',key+'|'+s);return s;}catch(e){return '';}}
-function jobhappyFirst(){try{if(localStorage.getItem('jobhappy_visited'))return '2回目以降';localStorage.setItem('jobhappy_visited','1');return '初めて';}catch(e){return '';}}
+function jobhappyFirst(){try{var d=new Date();var today=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();var v=localStorage.getItem('jobhappy_visited');if(v&&v!==today)return '2回目以降';if(!v)localStorage.setItem('jobhappy_visited',today);return '初めて';}catch(e){return '';}}
 function logEvent(payload){
   try{payload.sub=(payload.sub?payload.sub+'|':'')+jobhappySid();}catch(e){}
   try{ if(new URLSearchParams(location.search).has('notrack')) localStorage.setItem('jobhappy_notrack','1'); if(localStorage.getItem('jobhappy_notrack')) return; }catch(e){}
